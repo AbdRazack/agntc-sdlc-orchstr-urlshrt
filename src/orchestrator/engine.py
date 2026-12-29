@@ -523,6 +523,7 @@ class Orchestrator:
         self.ledger.set_run_status(rid, RunStatus.AWAITING_APPROVAL, paused_reason=f"approval for {spec.id}")
         started = time.monotonic()
         while True:
+            self.safe_stop_check()
             pending = [a for a in self.ledger.pending_approvals(rid) if a.node_id == spec.id]
             if not pending:
                 approved = self._has_approval(rid, spec.id)

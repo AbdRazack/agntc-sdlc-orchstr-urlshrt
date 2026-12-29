@@ -25,6 +25,7 @@
       <label class="check"><input type="checkbox" id="autoApprove" /> auto-approve</label>
       <button id="launchBtn" class="primary">Run scenario</button>
       <button id="refreshBtn">Refresh</button>
+      <button id="themeBtn" class="theme-btn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">☾</button>
     </div>
   </header>
 
@@ -44,7 +45,7 @@
         <button class="tab" data-tab="ledger">Audit Ledger</button>
         <button class="tab" data-tab="artifacts">Artifacts</button>
         <button class="tab" data-tab="metrics">Reliability Metrics</button>
-        <button id="stopBtn" class="danger-right">Safe-stop run</button>
+        <button id="stopBtn" class="danger-right" disabled title="No active run to stop">Safe-stop run</button>
       </nav>
 
       <section id="tab-graph" class="tab-panel active">

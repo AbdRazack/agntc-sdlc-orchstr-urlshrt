@@ -294,6 +294,34 @@ def test_kill_switch_triggers_safe_stop(tmp_path: Path):
     assert any(e["event_type"] == "safe_stop_triggered" for e in db.events(rid))
 
 
+def test_kill_switch_stops_while_awaiting_approval(tmp_path: Path):
+    db = _ledger(tmp_path)
+    eng = Orchestrator(db, ROOT, poll_interval=0.05)
+    rid = "test_stop_wait_" + os.urandom(3).hex()
+    stop = ROOT / "artifacts" / "runs" / rid / "STOP"
+
+    async def _stop_when_waiting():
+        for _ in range(200):
+            try:
+                if db.get_run(rid).status == RunStatus.AWAITING_APPROVAL:
+                    stop.parent.mkdir(parents=True, exist_ok=True)
+                    stop.write_text("stop while awaiting approval", encoding="utf-8")
+                    return
+            except KeyError:
+                pass
+            await asyncio.sleep(0.05)
+
+    async def _run():
+        t = asyncio.create_task(_stop_when_waiting())
+        s = await eng.run(load_scenario(SCENARIOS / "ambiguous.json"), run_id=rid, auto_approve=False)
+        await t
+        return s
+
+    summary = asyncio.run(_run())
+    assert summary.status == RunStatus.STOPPED
+    assert any(e["event_type"] == "safe_stop_triggered" for e in db.events(rid))
+
+
 def test_llm_provider_fallback_and_provenance():
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
@@ -437,7 +465,9 @@ def test_api_control_plane(tmp_path: Path):
         resp = client.get(f"/api/runs/{rid}/artifacts/{art}")
         assert resp.status_code == 200 and resp.headers.get("X-Artifact-SHA256")
         assert client.get("/").status_code == 200
-        assert client.get("/static/app.js").status_code == 200
+        assert 'id="themeBtn"' in client.get("/").text
+        assert "[data-theme=\"light\"]" in client.get("/static/styles.css").text
+        assert "sdlc_ui_theme" in client.get("/static/app.js").text
         assert client.post(f"/api/runs/{rid}/stop").json()["safe_stop"] == "requested"
 
 

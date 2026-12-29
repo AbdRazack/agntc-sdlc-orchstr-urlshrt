@@ -11,7 +11,18 @@ const state = {
   selectedArtifact: null,
   approvalSignature: null,
   approvalDrafts: {},
+  stopRequestedRunId: null,
 };
+
+const STOPPABLE_STATUSES = new Set([
+  "CREATED",
+  "PLANNING",
+  "AWAITING_APPROVAL",
+  "RUNNING",
+  "PAUSED",
+  "REPLANNING",
+  "ROLLING_BACK",
+]);
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
@@ -100,10 +111,33 @@ function renderGlobalMetrics() {
   ].map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
 }
 
+function updateStopButton() {
+  const btn = $("stopBtn");
+  if (!btn) return;
+  const status = state.detail?.run?.status;
+  const isActive = Boolean(state.runId && status && STOPPABLE_STATUSES.has(status));
+  const alreadyRequested = Boolean(state.runId && state.stopRequestedRunId === state.runId);
+  btn.disabled = !isActive || alreadyRequested;
+  if (alreadyRequested && isActive) {
+    btn.title = "Safe-stop requested";
+  } else if (isActive) {
+    btn.title = "Request safe-stop for the active run";
+  } else {
+    btn.title = "Active only while the DAG is running or waiting";
+  }
+}
+
 function renderAll() {
   const d = state.detail;
-  if (!d) return;
+  if (!d) {
+    updateStopButton();
+    return;
+  }
   const run = d.run;
+  if (!STOPPABLE_STATUSES.has(run.status) && state.stopRequestedRunId === run.run_id) {
+    state.stopRequestedRunId = null;
+  }
+  updateStopButton();
   $("runHeader").innerHTML = `
     <div>
       <h2>${esc(run.scenario)} <span class="status-pill status-${esc(run.status)}">${esc(run.status)}</span></h2>
@@ -178,7 +212,10 @@ function drawEdges() {
       const x1 = ra.right - base.left + canvas.scrollLeft, y1 = ra.top + ra.height / 2 - base.top + canvas.scrollTop;
       const x2 = rb.left - base.left + canvas.scrollLeft, y2 = rb.top + rb.height / 2 - base.top + canvas.scrollTop;
       const mx = (x1 + x2) / 2;
-      const color = statusOf(dep) === "SUCCEEDED" ? "#3ddc97" : "#405470";
+      const css = getComputedStyle(document.documentElement);
+      const ok = css.getPropertyValue("--green").trim() || "#3ddc97";
+      const idle = css.getPropertyValue("--edge").trim() || "#405470";
+      const color = statusOf(dep) === "SUCCEEDED" ? ok : idle;
       paths.push(`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.8" />`);
     }
   }
@@ -359,6 +396,25 @@ function renderMetrics() {
     </div>`).join("");
 }
 
+// Theme toggle (persisted locally; default light)
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("themeBtn").textContent = theme === "light" ? "☾" : "☀";
+  $("themeBtn").title = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+}
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem("sdlc_ui_theme"); } catch (_) {}
+  applyTheme(saved === "dark" ? "dark" : "light");
+  $("themeBtn").onclick = () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("sdlc_ui_theme", next); } catch (_) {}
+    if (state.activeTab === "graph") requestAnimationFrame(drawEdges);
+  };
+}
+initTheme();
+
 // Wiring
 document.querySelectorAll(".tab").forEach((btn) => btn.onclick = () => {
   document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
@@ -387,9 +443,20 @@ $("launchBtn").onclick = async () => {
 $("refreshBtn").onclick = refreshAll;
 $("eventFilter").oninput = renderLedger;
 $("stopBtn").onclick = async () => {
-  if (!state.runId) return;
-  try { await api(`/api/runs/${encodeURIComponent(state.runId)}/stop`, { method: "POST" }); toast("Safe-stop requested"); }
-  catch (e) { toast(e.message); }
+  const btn = $("stopBtn");
+  if (!state.runId || btn.disabled) return;
+  const targetRunId = state.runId;
+  state.stopRequestedRunId = targetRunId;
+  updateStopButton();
+  try {
+    await api(`/api/runs/${encodeURIComponent(targetRunId)}/stop`, { method: "POST" });
+    toast("Safe-stop requested");
+    await refreshAll();
+  } catch (e) {
+    if (state.stopRequestedRunId === targetRunId) state.stopRequestedRunId = null;
+    updateStopButton();
+    toast(e.message);
+  }
 };
 window.addEventListener("resize", () => state.activeTab === "graph" && drawEdges());
 bootstrap();
