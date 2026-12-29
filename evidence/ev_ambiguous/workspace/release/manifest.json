@@ -1,0 +1,20 @@
+{
+  "scenario": "ambiguous",
+  "artifact_version": "2.0.0",
+  "checklist": {
+    "requirement_normalized": true,
+    "architecture_recorded": true,
+    "tests_green": true,
+    "policy_denials_resolved": true,
+    "human_release_approval": true
+  },
+  "test_report": {
+    "passed_count": 9,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "risk_notes": [
+    "Single-process rate limiting and SQLite storage limit horizontal scale",
+    "LLM proposals (when enabled) are gated and never bypass policy"
+  ]
+}

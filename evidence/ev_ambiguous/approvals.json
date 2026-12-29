@@ -1,0 +1,44 @@
+[
+  {
+    "id": "apr_4874aa2309f4",
+    "run_id": "ev_ambiguous",
+    "node_id": "clarification",
+    "decision_id": "dec_e4d8b7243b92",
+    "title": "Pre-execution gate: Clarify ambiguities & capture assumptions",
+    "rationale": "Scope must be confirmed before implementation",
+    "evidence": {
+      "rule_id": "require_approval_for_assumptions",
+      "stage": "pre_execute",
+      "capability": "clarification_resolution",
+      "role": "clarification_agent",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "status": "APPROVED",
+    "reviewer": "product_owner",
+    "note": "Confirmed scope assumptions for smarter and safer links {\"selected_assumptions\": [\"analytics\", \"expiry\", \"rate_limit\", \"custom_alias\"]}",
+    "created_at": "2026-12-29T12:08:08.438+00:00",
+    "resolved_at": "2026-12-29T12:08:08.494+00:00"
+  },
+  {
+    "id": "apr_1dfd9224ff49",
+    "run_id": "ev_ambiguous",
+    "node_id": "release_readiness",
+    "decision_id": "dec_08be3c76ad9d",
+    "title": "Pre-execution gate: Release readiness review & human sign-off",
+    "rationale": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "status": "APPROVED",
+    "reviewer": "release_manager",
+    "note": "Human-confirmed assumptions implemented and validated; release approved",
+    "created_at": "2026-12-29T12:08:13.727+00:00",
+    "resolved_at": "2026-12-29T12:08:13.784+00:00"
+  }
+]

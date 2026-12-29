@@ -1,0 +1,113 @@
+{
+  "name": "greenfield",
+  "requirement": "Build a URL shortener from scratch with core create/resolve APIs, click analytics, expiration, idempotency, rate limiting, health checks, and tests.",
+  "description": "Greenfield full-lifecycle build demonstrating parallel implementation branches, barrier synchronization, injected test failure with bounded retry, and human release sign-off.",
+  "use_default_policies": true,
+  "graph": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "requirement_analysis",
+        "role": "requirement_analyst",
+        "capability": "requirement_normalization",
+        "label": "Normalize requirement & acceptance criteria",
+        "exit_gates": [
+          {"name": "spec_json_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "architecture",
+        "role": "architect",
+        "capability": "architecture_design",
+        "label": "Design architecture & ADR",
+        "depends_on": ["requirement_analysis"],
+        "exit_gates": [
+          {"name": "adr_present", "kind": "exit", "rule": "require_artifact", "params": {"path": "docs/architecture.json"}},
+          {"name": "docs_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "core_api",
+        "role": "implementer",
+        "capability": "core_api",
+        "label": "Implement core API & persistence",
+        "depends_on": ["architecture"],
+        "checkpoint": true,
+        "exit_gates": [
+          {"name": "api_present", "kind": "exit", "rule": "require_artifact", "params": {"path": "urlshortener/app.py"}},
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "analytics",
+        "role": "implementer",
+        "capability": "analytics",
+        "label": "Implement click analytics",
+        "depends_on": ["architecture"],
+        "exit_gates": [
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "reliability",
+        "role": "implementer",
+        "capability": "reliability",
+        "label": "Implement reliability controls",
+        "depends_on": ["architecture"],
+        "exit_gates": [
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "integration_barrier",
+        "role": "barrier",
+        "capability": "sync",
+        "label": "Synchronize parallel implementation branches",
+        "depends_on": ["core_api", "analytics", "reliability"]
+      },
+      {
+        "id": "integration_tests",
+        "role": "test_engineer",
+        "capability": "unit_integration_tests",
+        "label": "Generate & run integration/contract tests",
+        "depends_on": ["integration_barrier"],
+        "retry_policy": {"max_attempts": 2, "backoff_seconds": 0.05},
+        "exit_gates": [
+          {"name": "tests_green", "kind": "exit", "rule": "tests_green"}
+        ]
+      },
+      {
+        "id": "documentation",
+        "role": "docs_writer",
+        "capability": "documentation",
+        "label": "Generate README, runbook, decisions & OpenAPI",
+        "depends_on": ["integration_tests"],
+        "exit_gates": [
+          {"name": "docs_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "release_readiness",
+        "role": "release_reviewer",
+        "capability": "release_readiness",
+        "label": "Release readiness review & human sign-off",
+        "depends_on": ["documentation"],
+        "approval_required": true,
+        "approval_reason": "Human owns final release quality control",
+        "exit_gates": [
+          {"name": "manifest_present", "kind": "exit", "rule": "require_artifact", "params": {"path": "release/manifest.json"}}
+        ]
+      }
+    ]
+  },
+  "faults": [
+    {
+      "id": "f_flaky_integration_test",
+      "on_node": "integration_tests",
+      "type": "fail_attempts",
+      "attempts": [1],
+      "message": "Injected transient test runner failure (attempt 1)"
+    }
+  ],
+  "limits": {"max_steps": 60, "max_wall_time_s": 600}
+}

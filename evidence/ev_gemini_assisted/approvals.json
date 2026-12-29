@@ -1,0 +1,23 @@
+[
+  {
+    "id": "apr_900f544e8711",
+    "run_id": "ev_gemini_assisted",
+    "node_id": "release_readiness",
+    "decision_id": "dec_ace6502df9ed",
+    "title": "Pre-execution gate: Release readiness review & human sign-off",
+    "rationale": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "status": "APPROVED",
+    "reviewer": "release_manager",
+    "note": "Verified green integration suite and documentation; release approved",
+    "created_at": "2026-12-29T12:08:29.459+00:00",
+    "resolved_at": "2026-12-29T12:08:29.518+00:00"
+  }
+]

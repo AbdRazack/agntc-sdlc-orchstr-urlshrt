@@ -1,0 +1,63 @@
+{
+  "modules": [
+    "tests/test_v1.py",
+    "urlshortener/__init__.py",
+    "urlshortener/app.py",
+    "urlshortener/db.py",
+    "urlshortener/schemas.py"
+  ],
+  "symbols": {
+    "tests/test_v1.py": [
+      "client",
+      "test_v1_create_and_redirect_still_work",
+      "test_v1_custom_alias_race_is_fixed",
+      "test_v1_analytics_and_health_added"
+    ],
+    "urlshortener/__init__.py": [],
+    "urlshortener/app.py": [
+      "lifespan",
+      "create_link",
+      "resolve_link"
+    ],
+    "urlshortener/db.py": [
+      "utcnow",
+      "iso",
+      "db_path",
+      "connect",
+      "init_db"
+    ],
+    "urlshortener/schemas.py": [
+      "LinkCreate",
+      "LinkOut"
+    ]
+  },
+  "call_sites": {
+    "fixture": 1,
+    "setenv": 2,
+    "post": 4,
+    "get": 6,
+    "json": 3,
+    "count": 2,
+    "map": 1,
+    "init_db": 1,
+    "connect": 3,
+    "execute": 4,
+    "LinkOut": 1,
+    "close": 3,
+    "fetchone": 2,
+    "token_urlsafe": 1,
+    "iso": 1,
+    "utcnow": 1,
+    "now": 1,
+    "isoformat": 1,
+    "mkdir": 1,
+    "executescript": 1
+  },
+  "findings": [
+    "v1 links table lacks a UNIQUE constraint on slug (TOCTOU race)",
+    "v1 create_link performs SELECT-then-INSERT without a transaction",
+    "v1 resolve_link performs no analytics capture and no expiry check",
+    "v1 has no /health, /stats/{slug}, rate limiting, or input validation"
+  ],
+  "impact_summary": "app.py, db.py, schemas.py require patches; additive migration needed"
+}

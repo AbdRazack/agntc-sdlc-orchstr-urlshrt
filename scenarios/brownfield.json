@@ -1,0 +1,121 @@
+{
+  "name": "brownfield",
+  "requirement": "Enhance the existing v1 URL shortener with click analytics and fix the concurrent custom-alias race condition without breaking existing clients.",
+  "description": "Brownfield enhancement against a real flawed v1 codebase: AST impact analysis, human-approved additive migration, injected destructive-DDL policy denial, checkpoint rollback, additive fallback, dynamic change-event handling, and regression tests.",
+  "seed_workspace": "seed/brownfield_v1",
+  "use_default_policies": true,
+  "graph": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "requirement_analysis",
+        "role": "requirement_analyst",
+        "capability": "requirement_normalization",
+        "label": "Normalize enhancement requirement"
+      },
+      {
+        "id": "impact_analysis",
+        "role": "impact_analyzer",
+        "capability": "codebase_reasoning",
+        "label": "AST impact analysis of v1 codebase",
+        "depends_on": ["requirement_analysis"],
+        "exit_gates": [
+          {"name": "impact_map_present", "kind": "exit", "rule": "require_artifact", "params": {"path": "docs/impact_map.json"}}
+        ]
+      },
+      {
+        "id": "core_api",
+        "role": "implementer",
+        "capability": "impl_core",
+        "label": "Patch API & persistence for v1 compatibility",
+        "depends_on": ["impact_analysis"],
+        "exit_gates": [
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "analytics",
+        "role": "implementer",
+        "capability": "analytics",
+        "label": "Add click analytics module",
+        "depends_on": ["impact_analysis"],
+        "exit_gates": [
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "reliability",
+        "role": "implementer",
+        "capability": "reliability",
+        "label": "Add idempotency & rate limiting",
+        "depends_on": ["impact_analysis"],
+        "exit_gates": [
+          {"name": "syntax_valid", "kind": "exit", "rule": "schema_valid"}
+        ]
+      },
+      {
+        "id": "schema_migration",
+        "role": "implementer",
+        "capability": "schema_migration",
+        "label": "Prepare additive schema migration",
+        "depends_on": ["core_api", "analytics", "reliability"],
+        "approval_required": true,
+        "approval_reason": "Database schema change is a high-impact action",
+        "checkpoint": true
+      },
+      {
+        "id": "safe_additive_migration",
+        "role": "implementer",
+        "capability": "safe_additive_migration",
+        "label": "Fallback: strictly additive migration",
+        "meta": {"fallback_only": true}
+      },
+      {
+        "id": "regression_barrier",
+        "role": "barrier",
+        "capability": "sync",
+        "label": "Synchronize patched modules & migration",
+        "depends_on": ["schema_migration"]
+      },
+      {
+        "id": "regression_tests",
+        "role": "test_engineer",
+        "capability": "regression_tests",
+        "label": "Run v1 regression & new contract suite",
+        "depends_on": ["regression_barrier"],
+        "retry_policy": {"max_attempts": 2, "backoff_seconds": 0.05},
+        "exit_gates": [
+          {"name": "tests_green", "kind": "exit", "rule": "tests_green"}
+        ]
+      },
+      {
+        "id": "documentation",
+        "role": "docs_writer",
+        "capability": "documentation",
+        "label": "Regenerate documentation & OpenAPI",
+        "depends_on": ["regression_tests"]
+      },
+      {
+        "id": "release_readiness",
+        "role": "release_reviewer",
+        "capability": "release_readiness",
+        "label": "Release readiness review & human sign-off",
+        "depends_on": ["documentation"],
+        "approval_required": true,
+        "approval_reason": "Human owns final release quality control"
+      }
+    ]
+  },
+  "faults": [
+    {
+      "id": "f_destructive_ddl_probe",
+      "on_node": "schema_migration",
+      "type": "inject_artifact",
+      "attempts": [1],
+      "artifact_path": "urlshortener/migrations/003_destructive.sql",
+      "artifact_content": "-- FAULT INJECTION PROBE: violates change-control policy\nDROP TABLE links;\n",
+      "message": "Injected destructive migration to exercise policy denial, rollback, and fallback"
+    }
+  ],
+  "limits": {"max_steps": 60, "max_wall_time_s": 600}
+}

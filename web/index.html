@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Governed SDLC Orchestrator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>Governed SDLC Orchestrator</h1>
+        <p class="sub">Explicit DAG · entry/exit gates · human approvals · audit ledger</p>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="scenario"></select>
+      <select id="llmMode" title="Agent execution mode">
+        <option value="off">deterministic</option>
+        <option value="assist">llm: assist</option>
+        <option value="author">llm: author</option>
+      </select>
+      <label class="check"><input type="checkbox" id="autoApprove" /> auto-approve</label>
+      <button id="launchBtn" class="primary">Run scenario</button>
+      <button id="refreshBtn">Refresh</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">Runs</div>
+      <div id="runList" class="run-list"></div>
+      <div class="side-title" style="margin-top:18px">Global metrics</div>
+      <div id="globalMetrics" class="mini-metrics"></div>
+    </aside>
+
+    <main class="main">
+      <section id="runHeader" class="run-header"></section>
+      <nav class="tabs">
+        <button class="tab active" data-tab="graph">Dependency Graph</button>
+        <button class="tab" data-tab="approvals">Approvals <span id="approvalBadge" class="badge">0</span></button>
+        <button class="tab" data-tab="ledger">Audit Ledger</button>
+        <button class="tab" data-tab="artifacts">Artifacts</button>
+        <button class="tab" data-tab="metrics">Reliability Metrics</button>
+        <button id="stopBtn" class="danger-right">Safe-stop run</button>
+      </nav>
+
+      <section id="tab-graph" class="tab-panel active">
+        <div class="panel-toolbar">
+          <span id="graphMeta"></span>
+          <span class="legend">
+            <i class="dot succeeded"></i>SUCCEEDED
+            <i class="dot running"></i>RUNNING
+            <i class="dot waiting"></i>AWAITING_APPROVAL
+            <i class="dot failed"></i>FAILED
+            <i class="dot pending"></i>PENDING
+          </span>
+        </div>
+        <div id="graphCanvas" class="graph-canvas">
+          <svg id="edgeLayer"></svg>
+          <div id="graphLevels" class="graph-levels"></div>
+        </div>
+        <div id="nodeDetail" class="detail"></div>
+      </section>
+
+      <section id="tab-approvals" class="tab-panel">
+        <div id="approvals" class="approvals"></div>
+      </section>
+
+      <section id="tab-ledger" class="tab-panel">
+        <div class="panel-toolbar">
+          <input id="eventFilter" placeholder="Filter by event type, node, actor..." />
+          <span id="eventCount"></span>
+        </div>
+        <div class="table-wrap"><table id="eventsTable"></table></div>
+      </section>
+
+      <section id="tab-artifacts" class="tab-panel">
+        <div class="artifact-grid">
+          <div class="table-wrap"><table id="artifactsTable"></table></div>
+          <div class="preview"><div class="preview-head" id="previewHead">Select an artifact</div><pre id="previewBody"></pre></div>
+        </div>
+      </section>
+
+      <section id="tab-metrics" class="tab-panel">
+        <div id="metricsCards" class="metric-cards"></div>
+        <div id="graphVersions" class="versions"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

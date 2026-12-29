@@ -1,0 +1,57 @@
+[
+  {
+    "id": "pol_566a8c1f28c3",
+    "node_id": "schema_migration",
+    "rule_id": "require_approval_for_migration",
+    "effect": "require_approval",
+    "reason": "Database schema change is a high-impact action",
+    "evidence": {
+      "rule_id": "require_approval_for_migration",
+      "stage": "pre_execute",
+      "capability": "schema_migration",
+      "role": "implementer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "decision_id": "dec_566ab488bca2",
+    "ts": "2026-12-29T12:08:00.000+00:00"
+  },
+  {
+    "id": "pol_06f364383385",
+    "node_id": "schema_migration",
+    "rule_id": "deny_destructive_migration",
+    "effect": "deny",
+    "reason": "Destructive migration blocked by change-control policy",
+    "evidence": {
+      "rule_id": "deny_destructive_migration",
+      "stage": "on_artifact",
+      "capability": "schema_migration",
+      "role": "implementer",
+      "matched_files": [
+        "urlshortener/migrations/002_analytics.sql",
+        "urlshortener/migrations/003_destructive.sql"
+      ],
+      "structural_delta": 0,
+      "fallback_node_id": "safe_additive_migration"
+    },
+    "decision_id": "dec_566ab488bca2",
+    "ts": "2026-12-29T12:08:00.431+00:00"
+  },
+  {
+    "id": "pol_7f5e5b6857e3",
+    "node_id": "release_readiness",
+    "rule_id": "require_approval_for_release",
+    "effect": "require_approval",
+    "reason": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "decision_id": "dec_37b49b1c47dd",
+    "ts": "2026-12-29T12:08:07.355+00:00"
+  }
+]

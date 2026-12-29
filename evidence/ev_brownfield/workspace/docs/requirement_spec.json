@@ -1,0 +1,28 @@
+{
+  "intent": "Deliver a reliable, observable URL shortener service with governed SDLC evidence",
+  "actors": [
+    "client",
+    "end-user",
+    "reviewer"
+  ],
+  "functional": [
+    "Create short links from absolute http(s) URLs",
+    "Resolve short links via 302 redirect",
+    "Capture and query click analytics",
+    "Expose health and operational metrics"
+  ],
+  "non_functional": [
+    "Atomic redirect counting under concurrency",
+    "No duplicate custom aliases",
+    "Input validation and abuse rate limiting",
+    "Additive, non-destructive schema changes"
+  ],
+  "acceptance_criteria": [
+    "POST /links returns 201 with unique slug",
+    "GET /{slug} returns 302 and increments click analytics",
+    "GET /stats/{slug} returns aggregated click data",
+    "Concurrent custom-alias creation yields exactly one 201 and rest 409",
+    "pytest suite passes"
+  ],
+  "ambiguities": []
+}

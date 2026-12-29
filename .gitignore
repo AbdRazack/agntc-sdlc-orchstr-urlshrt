@@ -1,0 +1,32 @@
+# Secrets — NEVER commit API keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime state (evidence exports are committed explicitly under evidence/)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+artifacts/runs/*/workspace/
+artifacts/runs/*/checkpoints/
+artifacts/runs/*/STOP
+evidence/*.db
+evidence/*.db-wal
+evidence/*.db-shm
+
+# OS
+.DS_Store
+Thumbs.db
+ORIGIN_ASK.md

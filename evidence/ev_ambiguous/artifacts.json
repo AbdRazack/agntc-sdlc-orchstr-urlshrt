@@ -1,0 +1,182 @@
+[
+  {
+    "run_id": "ev_ambiguous",
+    "path": "README.md",
+    "sha256": "560d52b795b488d46adbde7c175b610d2084fa50101d50db67234a872ff1c8e6",
+    "produced_by": "documentation",
+    "graph_version": 3,
+    "size_bytes": 1189,
+    "created_at": "2026-12-29T12:08:13.548+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/ADR.md",
+    "sha256": "0c478af4c6d33baf3f17e10eac8ff01ce0a45329d6fa90e0b4f2a49e5229e40b",
+    "produced_by": "architecture",
+    "graph_version": 3,
+    "size_bytes": 875,
+    "created_at": "2026-12-29T12:08:08.966+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/DECISIONS.md",
+    "sha256": "a47e1d97c7e125d8dbe3ec1fffae698412261c9b60e40cdb6831698c5efbd4f8",
+    "produced_by": "documentation",
+    "graph_version": 3,
+    "size_bytes": 1154,
+    "created_at": "2026-12-29T12:08:13.576+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/RUNBOOK.md",
+    "sha256": "b6fdc6cac74af22aad94648b5a45f01208778fd37e2560bf8dd82f9b4e8fc451",
+    "produced_by": "documentation",
+    "graph_version": 3,
+    "size_bytes": 941,
+    "created_at": "2026-12-29T12:08:13.561+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/ambiguities.json",
+    "sha256": "bccf63a037fd620f6d8cc87d48e9f04e5c8a2eaac827abf0950bd6b877e607f4",
+    "produced_by": "requirement_analysis",
+    "graph_version": 1,
+    "size_bytes": 445,
+    "created_at": "2026-12-29T12:08:08.191+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/architecture.json",
+    "sha256": "cc9507ea7f70ed40ffbfa7e8b5fdfccd747090e011a30ffd1b72262664bea352",
+    "produced_by": "architecture",
+    "graph_version": 3,
+    "size_bytes": 1326,
+    "created_at": "2026-12-29T12:08:08.951+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/assumptions.json",
+    "sha256": "bab74f18ea3db6f274d23c90fde9ae4cdff1f0632f9be36ede1967c89fa2740b",
+    "produced_by": "clarification",
+    "graph_version": 2,
+    "size_bytes": 188,
+    "created_at": "2026-12-29T12:08:08.704+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/openapi.json",
+    "sha256": "cce409924cbf40bada829f38aa916e359eddf8d5488da57d7dbc85e37da6ba35",
+    "produced_by": "documentation",
+    "graph_version": 3,
+    "size_bytes": 9523,
+    "created_at": "2026-12-29T12:08:13.591+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "docs/requirement_spec.json",
+    "sha256": "769911e369646a85f976d3f5d92fa173e6ba28ec9a38deb9cc439807264bdae5",
+    "produced_by": "requirement_analysis",
+    "graph_version": 1,
+    "size_bytes": 1391,
+    "created_at": "2026-12-29T12:08:08.177+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "release/manifest.json",
+    "sha256": "58b274ba03722a0a297125d8ad94556011380ff603e504cba10250908774d0a7",
+    "produced_by": "release_readiness",
+    "graph_version": 3,
+    "size_bytes": 504,
+    "created_at": "2026-12-29T12:08:13.990+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "tests/test_contract.py",
+    "sha256": "87891dc85b84aa18d8f9274707b9a1c5e3916acebbb171436025907280b487ae",
+    "produced_by": "integration_tests",
+    "graph_version": 3,
+    "size_bytes": 722,
+    "created_at": "2026-12-29T12:08:12.439+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "tests/test_service.py",
+    "sha256": "f34264a13fdf0f7a25a15491ff73279b50f5d4648a56f25ab7032f3df46e393b",
+    "produced_by": "integration_tests",
+    "graph_version": 3,
+    "size_bytes": 4069,
+    "created_at": "2026-12-29T12:08:12.425+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 0,
+    "created_at": "2026-12-29T12:08:10.082+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/analytics.py",
+    "sha256": "23e37e58232a46981f2f6fffe4872d625f8e9e775742d496c327bbfab47deed8",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 1689,
+    "created_at": "2026-12-29T12:08:10.017+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/app.py",
+    "sha256": "e6cd1aae186a87f08cebbab57245e358713ce1614a075ea3f768fe52e60dfd22",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 5827,
+    "created_at": "2026-12-29T12:08:10.050+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/db.py",
+    "sha256": "bcb434019012776b92ff04cb43d55b8adef0c7832f372ee72c1f595e661ff51b",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 1942,
+    "created_at": "2026-12-29T12:08:09.986+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/migrations/001_init.sql",
+    "sha256": "e55d4c7f21f1710d1588975183c7ea67dce7e9bec4b35e242d78ec6d9ad353d9",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 678,
+    "created_at": "2026-12-29T12:08:10.097+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/reliability.py",
+    "sha256": "6c1b44006213431ad290cc489b3e38e360f78684a9a64332d7cccaa6df62f52c",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 2291,
+    "created_at": "2026-12-29T12:08:10.033+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/requirements.txt",
+    "sha256": "05360e1d66854081d0e519a534e5ab7448f94a5754969885b60a06126833cabc",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 93,
+    "created_at": "2026-12-29T12:08:10.065+00:00"
+  },
+  {
+    "run_id": "ev_ambiguous",
+    "path": "urlshortener/schemas.py",
+    "sha256": "aca7798f341a3d5041bb73813fb60289dbf4f9bf23598647596d3f9d5698152f",
+    "produced_by": "impl_ratelimit_addon",
+    "graph_version": 3,
+    "size_bytes": 1191,
+    "created_at": "2026-12-29T12:08:10.002+00:00"
+  }
+]

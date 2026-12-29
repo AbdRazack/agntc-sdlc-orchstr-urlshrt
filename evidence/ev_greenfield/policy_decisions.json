@@ -1,0 +1,19 @@
+[
+  {
+    "id": "pol_118f3cc3d323",
+    "node_id": "release_readiness",
+    "rule_id": "require_approval_for_release",
+    "effect": "require_approval",
+    "reason": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "decision_id": "dec_3450416f48e8",
+    "ts": "2026-12-29T12:07:58.278+00:00"
+  }
+]

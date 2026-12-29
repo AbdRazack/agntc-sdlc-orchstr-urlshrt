@@ -1,0 +1,1393 @@
+[
+  {
+    "seq": 60,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:58.851+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_created",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "scenario": "brownfield",
+      "requirement": "Enhance the existing v1 URL shortener with click analytics and fix the concurrent custom-alias race condition without breaking existing clients.",
+      "provider": "deterministic-capability-composer",
+      "llm_mode": "off"
+    }
+  },
+  {
+    "seq": 61,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:58.888+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "graph_compiled",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "nodes": 11,
+      "edges": 11
+    }
+  },
+  {
+    "seq": 62,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:58.977+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "seed_workspace_loaded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "seed": "seed/brownfield_v1"
+    }
+  },
+  {
+    "seq": 63,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.002+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {}
+  },
+  {
+    "seq": 64,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.029+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_73fce729ed0d",
+    "payload": {
+      "role": "requirement_analyst",
+      "capability": "requirement_normalization"
+    }
+  },
+  {
+    "seq": 65,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.076+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_73fce729ed0d",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "requirement_analyst",
+      "capability": "requirement_normalization"
+    }
+  },
+  {
+    "seq": 66,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.133+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_73fce729ed0d",
+    "payload": {
+      "key": "requirement_normalized",
+      "value": "intent, functional, NFR, acceptance criteria",
+      "id": "dec_71b2f84ae8eb"
+    }
+  },
+  {
+    "seq": 67,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.145+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_73fce729ed0d",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "docs/requirement_spec.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 68,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.172+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "role": "impact_analyzer",
+      "capability": "codebase_reasoning"
+    }
+  },
+  {
+    "seq": 69,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.206+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "impact_analyzer",
+      "capability": "codebase_reasoning"
+    }
+  },
+  {
+    "seq": 70,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.261+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "stage": "exit",
+      "gate": "impact_map_present",
+      "rule": "require_artifact",
+      "kind": "exit",
+      "passed": true,
+      "reason": "artifact present: docs/impact_map.json",
+      "evidence": {
+        "path": "docs/impact_map.json"
+      }
+    }
+  },
+  {
+    "seq": 71,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.274+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "key": "impact_analyzed",
+      "value": "5 modules inspected",
+      "id": "dec_999f560ccfd6"
+    }
+  },
+  {
+    "seq": 72,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.286+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "docs/impact_map.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 73,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.299+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "change_event_received",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "change_id": "chg_e3740df11e0d",
+      "kind": "IMPACT_DISCOVERED",
+      "payload": {
+        "modules": [
+          "app",
+          "db"
+        ],
+        "findings": [
+          "v1 links table lacks a UNIQUE constraint on slug (TOCTOU race)",
+          "v1 create_link performs SELECT-then-INSERT without a transaction",
+          "v1 resolve_link performs no analytics capture and no expiry check",
+          "v1 has no /health, /stats/{slug}, rate limiting, or input validation"
+        ]
+      }
+    }
+  },
+  {
+    "seq": 74,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.321+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 1,
+    "event_type": "replan_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "structural_delta": 6,
+      "reason": "Impact analysis discovered 2 affected module(s); inserted targeted verification"
+    }
+  },
+  {
+    "seq": 75,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.389+00:00",
+    "node_id": "impact_analysis",
+    "graph_version": 2,
+    "event_type": "replan_committed",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_7bbbe82f53bb",
+    "payload": {
+      "supersedes": 1,
+      "structural_delta": 6,
+      "reason": "Impact analysis discovered 2 affected module(s); inserted targeted verification",
+      "added_nodes": [
+        "verify_app",
+        "verify_db"
+      ]
+    }
+  },
+  {
+    "seq": 76,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.438+00:00",
+    "node_id": "analytics",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e394bcbe4b6e",
+    "payload": {
+      "role": "implementer",
+      "capability": "analytics"
+    }
+  },
+  {
+    "seq": 77,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.473+00:00",
+    "node_id": "analytics",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e394bcbe4b6e",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "analytics"
+    }
+  },
+  {
+    "seq": 78,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.508+00:00",
+    "node_id": "core_api",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ded49e44dad3",
+    "payload": {
+      "role": "implementer",
+      "capability": "impl_core"
+    }
+  },
+  {
+    "seq": 79,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.543+00:00",
+    "node_id": "core_api",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ded49e44dad3",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "impl_core"
+    }
+  },
+  {
+    "seq": 80,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.578+00:00",
+    "node_id": "reliability",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_f03ee58e57ac",
+    "payload": {
+      "role": "implementer",
+      "capability": "reliability"
+    }
+  },
+  {
+    "seq": 81,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.615+00:00",
+    "node_id": "reliability",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_f03ee58e57ac",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "reliability"
+    }
+  },
+  {
+    "seq": 82,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.672+00:00",
+    "node_id": "analytics",
+    "graph_version": 2,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e394bcbe4b6e",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 11
+      }
+    }
+  },
+  {
+    "seq": 83,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.683+00:00",
+    "node_id": "analytics",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e394bcbe4b6e",
+    "payload": {
+      "key": "implemented_analytics",
+      "value": "1 file(s) composed",
+      "id": "dec_a2bf47f08ee1"
+    }
+  },
+  {
+    "seq": 84,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.696+00:00",
+    "node_id": "analytics",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e394bcbe4b6e",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/analytics.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 85,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.846+00:00",
+    "node_id": "core_api",
+    "graph_version": 2,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ded49e44dad3",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 14
+      }
+    }
+  },
+  {
+    "seq": 86,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.858+00:00",
+    "node_id": "core_api",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ded49e44dad3",
+    "payload": {
+      "key": "implemented_impl_core",
+      "value": "8 file(s) composed",
+      "id": "dec_55975ce32b38"
+    }
+  },
+  {
+    "seq": 87,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.869+00:00",
+    "node_id": "core_api",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ded49e44dad3",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/__init__.py",
+        "urlshortener/analytics.py",
+        "urlshortener/app.py",
+        "urlshortener/db.py",
+        "urlshortener/migrations/002_analytics.sql",
+        "urlshortener/reliability.py",
+        "urlshortener/requirements.txt",
+        "urlshortener/schemas.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 88,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.904+00:00",
+    "node_id": "reliability",
+    "graph_version": 2,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_f03ee58e57ac",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 14
+      }
+    }
+  },
+  {
+    "seq": 89,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.917+00:00",
+    "node_id": "reliability",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_f03ee58e57ac",
+    "payload": {
+      "key": "implemented_reliability",
+      "value": "1 file(s) composed",
+      "id": "dec_05a8db22fdec"
+    }
+  },
+  {
+    "seq": 90,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.929+00:00",
+    "node_id": "reliability",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_f03ee58e57ac",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/reliability.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 91,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:07:59.965+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "role": "implementer",
+      "capability": "schema_migration"
+    }
+  },
+  {
+    "seq": 92,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.013+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 1,
+    "event_type": "policy_evaluated",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "rule_id": "require_approval_for_migration",
+      "effect": "require_approval",
+      "reason": "Database schema change is a high-impact action",
+      "evidence": {
+        "rule_id": "require_approval_for_migration",
+        "stage": "pre_execute",
+        "capability": "schema_migration",
+        "role": "implementer",
+        "matched_files": [],
+        "structural_delta": 0
+      }
+    }
+  },
+  {
+    "seq": 93,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.043+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 1,
+    "event_type": "approval_requested",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "approval_id": "apr_b5ae46eebada",
+      "rule_id": "require_approval_for_migration",
+      "rationale": "Database schema change is a high-impact action"
+    }
+  },
+  {
+    "seq": 94,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.109+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 1,
+    "event_type": "approval_resolved",
+    "actor": "db_reviewer",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "approval_id": "apr_b5ae46eebada",
+      "decision": "APPROVED",
+      "note": "Reviewed impact map; approved additive migration path",
+      "rationale": "Database schema change is a high-impact action"
+    }
+  },
+  {
+    "seq": 95,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.120+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 1,
+    "event_type": "approval_resolved_by_script",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "approval_id": "apr_b5ae46eebada",
+      "key": "schema_migration"
+    }
+  },
+  {
+    "seq": 96,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.242+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "approval_granted",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "approved": true
+    }
+  },
+  {
+    "seq": 97,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.338+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "checkpoint_created",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "checkpoint_id": "chk_f681581a6148",
+      "label": "before Prepare additive schema migration"
+    }
+  },
+  {
+    "seq": 98,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.351+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "schema_migration"
+    }
+  },
+  {
+    "seq": 99,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.444+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 1,
+    "event_type": "policy_evaluated",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "rule_id": "deny_destructive_migration",
+      "effect": "deny",
+      "reason": "Destructive migration blocked by change-control policy",
+      "evidence": {
+        "rule_id": "deny_destructive_migration",
+        "stage": "on_artifact",
+        "capability": "schema_migration",
+        "role": "implementer",
+        "matched_files": [
+          "urlshortener/migrations/002_analytics.sql",
+          "urlshortener/migrations/003_destructive.sql"
+        ],
+        "structural_delta": 0,
+        "fallback_node_id": "safe_additive_migration"
+      }
+    }
+  },
+  {
+    "seq": 100,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.458+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "policy_denied",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "rule_id": "deny_destructive_migration",
+      "reason": "Destructive migration blocked by change-control policy"
+    }
+  },
+  {
+    "seq": 101,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.536+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "checkpoint_restored",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "checkpoint_id": "chk_f681581a6148",
+      "label": "before Prepare additive schema migration",
+      "reason": "Destructive migration blocked by change-control policy"
+    }
+  },
+  {
+    "seq": 102,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.547+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "fallback_invoked",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "fallback_node": "safe_additive_migration",
+      "reason": "Destructive migration blocked by change-control policy"
+    }
+  },
+  {
+    "seq": 103,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.560+00:00",
+    "node_id": "safe_additive_migration",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "attempt": 1,
+      "fallback": true
+    }
+  },
+  {
+    "seq": 104,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.658+00:00",
+    "node_id": "safe_additive_migration",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "fallback": true,
+      "files": [
+        "urlshortener/migrations/002_analytics.sql"
+      ]
+    }
+  },
+  {
+    "seq": 105,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.671+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "fallback_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "fallback_node": "safe_additive_migration"
+    }
+  },
+  {
+    "seq": 106,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.683+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "change_event_received",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "change_id": "chg_192eecd1ca69",
+      "kind": "GATE_FAILURE",
+      "payload": {
+        "fallback_node": "safe_additive_migration",
+        "reason": "Destructive migration blocked by change-control policy",
+        "fallback_activated": true
+      }
+    }
+  },
+  {
+    "seq": 107,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.703+00:00",
+    "node_id": "schema_migration",
+    "graph_version": 2,
+    "event_type": "replan_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_566ab488bca2",
+    "payload": {
+      "structural_delta": 0,
+      "reason": "Gate failure handled via bounded retry / rollback"
+    }
+  },
+  {
+    "seq": 108,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.722+00:00",
+    "node_id": "regression_barrier",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_0dea878642db",
+    "payload": {
+      "role": "barrier",
+      "capability": "sync"
+    }
+  },
+  {
+    "seq": 109,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.760+00:00",
+    "node_id": "regression_barrier",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_0dea878642db",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "barrier",
+      "capability": "sync"
+    }
+  },
+  {
+    "seq": 110,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.804+00:00",
+    "node_id": "regression_barrier",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_0dea878642db",
+    "payload": {
+      "key": "barrier_synced",
+      "value": "regression_barrier",
+      "id": "dec_8e54e3342b88"
+    }
+  },
+  {
+    "seq": 111,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.818+00:00",
+    "node_id": "regression_barrier",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_0dea878642db",
+    "payload": {
+      "attempt": 1,
+      "files": [],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 112,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.851+00:00",
+    "node_id": "verify_app",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_6bfbb16e40b4",
+    "payload": {
+      "role": "test_engineer",
+      "capability": "targeted_regression"
+    }
+  },
+  {
+    "seq": 113,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.889+00:00",
+    "node_id": "verify_app",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_6bfbb16e40b4",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "test_engineer",
+      "capability": "targeted_regression"
+    }
+  },
+  {
+    "seq": 114,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.926+00:00",
+    "node_id": "verify_db",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ebd550beba06",
+    "payload": {
+      "role": "test_engineer",
+      "capability": "targeted_regression"
+    }
+  },
+  {
+    "seq": 115,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:00.979+00:00",
+    "node_id": "verify_db",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ebd550beba06",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "test_engineer",
+      "capability": "targeted_regression"
+    }
+  },
+  {
+    "seq": 116,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.583+00:00",
+    "node_id": "verify_db",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ebd550beba06",
+    "payload": {
+      "key": "tests_executed",
+      "value": "exit=0",
+      "id": "dec_bc9109a7738a"
+    }
+  },
+  {
+    "seq": 117,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.596+00:00",
+    "node_id": "verify_db",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_ebd550beba06",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "tests/test_contract.py",
+        "tests/test_service.py"
+      ],
+      "test_report": {
+        "passed": true,
+        "passed_count": 12,
+        "failed": 0,
+        "exit_code": 0,
+        "output": "............                                                             [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning in 1.60s\n\n"
+      },
+      "llm": null
+    }
+  },
+  {
+    "seq": 118,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.650+00:00",
+    "node_id": "verify_app",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_6bfbb16e40b4",
+    "payload": {
+      "key": "tests_executed",
+      "value": "exit=0",
+      "id": "dec_aa7570adfc61"
+    }
+  },
+  {
+    "seq": 119,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.663+00:00",
+    "node_id": "verify_app",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_6bfbb16e40b4",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "tests/test_contract.py",
+        "tests/test_service.py"
+      ],
+      "test_report": {
+        "passed": true,
+        "passed_count": 12,
+        "failed": 0,
+        "exit_code": 0,
+        "output": "............                                                             [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning in 1.67s\n\n"
+      },
+      "llm": null
+    }
+  },
+  {
+    "seq": 120,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.705+00:00",
+    "node_id": "regression_tests",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_89fceaf9ae08",
+    "payload": {
+      "role": "test_engineer",
+      "capability": "regression_tests"
+    }
+  },
+  {
+    "seq": 121,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:03.740+00:00",
+    "node_id": "regression_tests",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_89fceaf9ae08",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "test_engineer",
+      "capability": "regression_tests"
+    }
+  },
+  {
+    "seq": 122,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:06.192+00:00",
+    "node_id": "regression_tests",
+    "graph_version": 2,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_89fceaf9ae08",
+    "payload": {
+      "stage": "exit",
+      "gate": "tests_green",
+      "rule": "tests_green",
+      "kind": "exit",
+      "passed": true,
+      "reason": "pytest exit_code=0 passed=True failed=0",
+      "evidence": {
+        "passed": true,
+        "passed_count": 12,
+        "failed": 0,
+        "exit_code": 0,
+        "output": "............                                                             [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning in 1.45s\n\n"
+      }
+    }
+  },
+  {
+    "seq": 123,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:06.205+00:00",
+    "node_id": "regression_tests",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_89fceaf9ae08",
+    "payload": {
+      "key": "tests_executed",
+      "value": "exit=0",
+      "id": "dec_78c47cbae724"
+    }
+  },
+  {
+    "seq": 124,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:06.217+00:00",
+    "node_id": "regression_tests",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_89fceaf9ae08",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "tests/test_contract.py",
+        "tests/test_service.py"
+      ],
+      "test_report": {
+        "passed": true,
+        "passed_count": 12,
+        "failed": 0,
+        "exit_code": 0,
+        "output": "............                                                             [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning in 1.45s\n\n"
+      },
+      "llm": null
+    }
+  },
+  {
+    "seq": 125,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:06.245+00:00",
+    "node_id": "documentation",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_1a76d821d127",
+    "payload": {
+      "role": "docs_writer",
+      "capability": "documentation"
+    }
+  },
+  {
+    "seq": 126,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:06.284+00:00",
+    "node_id": "documentation",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_1a76d821d127",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "docs_writer",
+      "capability": "documentation"
+    }
+  },
+  {
+    "seq": 127,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.282+00:00",
+    "node_id": "documentation",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_1a76d821d127",
+    "payload": {
+      "key": "documentation_generated",
+      "value": "README, RUNBOOK, DECISIONS, OpenAPI",
+      "id": "dec_f36c93e2b474"
+    }
+  },
+  {
+    "seq": 128,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.295+00:00",
+    "node_id": "documentation",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_1a76d821d127",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "README.md",
+        "docs/DECISIONS.md",
+        "docs/RUNBOOK.md",
+        "docs/openapi.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 129,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.319+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 2,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "role": "release_reviewer",
+      "capability": "release_readiness"
+    }
+  },
+  {
+    "seq": 130,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.366+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "policy_evaluated",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "rule_id": "require_approval_for_release",
+      "effect": "require_approval",
+      "reason": "Human owns final release sign-off",
+      "evidence": {
+        "rule_id": "require_approval_for_release",
+        "stage": "pre_execute",
+        "capability": "release_readiness",
+        "role": "release_reviewer",
+        "matched_files": [],
+        "structural_delta": 0
+      }
+    }
+  },
+  {
+    "seq": 131,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.394+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_requested",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "approval_id": "apr_376cba5d38e7",
+      "rule_id": "require_approval_for_release",
+      "rationale": "Human owns final release sign-off"
+    }
+  },
+  {
+    "seq": 132,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.458+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_resolved",
+    "actor": "release_manager",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "approval_id": "apr_376cba5d38e7",
+      "decision": "APPROVED",
+      "note": "Verified v1 regressions and policy-denial recovery; release approved",
+      "rationale": "Human owns final release sign-off"
+    }
+  },
+  {
+    "seq": 133,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.471+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_resolved_by_script",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "approval_id": "apr_376cba5d38e7",
+      "key": "release_readiness"
+    }
+  },
+  {
+    "seq": 134,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.593+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 2,
+    "event_type": "approval_granted",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "approved": true
+    }
+  },
+  {
+    "seq": 135,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.614+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 2,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "release_reviewer",
+      "capability": "release_readiness"
+    }
+  },
+  {
+    "seq": 136,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.675+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 2,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "key": "release_package_prepared",
+      "value": "manifest generated",
+      "id": "dec_c81f25b02330"
+    }
+  },
+  {
+    "seq": 137,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.687+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 2,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_37b49b1c47dd",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "release/manifest.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 138,
+    "run_id": "ev_brownfield",
+    "ts": "2026-12-29T12:08:07.722+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_completed",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "nodes": 13
+    }
+  }
+]

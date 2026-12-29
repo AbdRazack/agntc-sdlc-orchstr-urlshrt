@@ -1,0 +1,60 @@
+{
+  "name": "ambiguous",
+  "requirement": "Make our short links smarter and safer.",
+  "description": "Ambiguous requirement: detects underspecification, dynamically inserts a human-gated clarification stage (graph v2), commits human-selected assumptions and dynamically adds parallel capability branches (graph v3), then validates and releases.",
+  "use_default_policies": true,
+  "graph": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "requirement_analysis",
+        "role": "requirement_analyst",
+        "capability": "requirement_normalization",
+        "label": "Interpret intent & surface ambiguities"
+      },
+      {
+        "id": "architecture",
+        "role": "architect",
+        "capability": "architecture_design",
+        "label": "Design architecture after clarification",
+        "depends_on": ["requirement_analysis"]
+      },
+      {
+        "id": "impl_core",
+        "role": "implementer",
+        "capability": "impl_core",
+        "label": "Implement core service",
+        "depends_on": ["architecture"],
+        "checkpoint": true
+      },
+      {
+        "id": "integration_tests",
+        "role": "test_engineer",
+        "capability": "unit_integration_tests",
+        "label": "Generate & run full test suite",
+        "depends_on": ["impl_core"],
+        "exit_gates": [
+          {"name": "tests_green", "kind": "exit", "rule": "tests_green"}
+        ]
+      },
+      {
+        "id": "documentation",
+        "role": "docs_writer",
+        "capability": "documentation",
+        "label": "Generate documentation & OpenAPI",
+        "depends_on": ["integration_tests"]
+      },
+      {
+        "id": "release_readiness",
+        "role": "release_reviewer",
+        "capability": "release_readiness",
+        "label": "Release readiness review & human sign-off",
+        "depends_on": ["documentation"],
+        "approval_required": true,
+        "approval_reason": "Human owns final release quality control"
+      }
+    ]
+  },
+  "faults": [],
+  "limits": {"max_steps": 80, "max_wall_time_s": 600}
+}

@@ -1,0 +1,10 @@
+{
+  "selected_assumptions": [
+    "analytics",
+    "expiry",
+    "rate_limit",
+    "custom_alias"
+  ],
+  "rationale": "Human-confirmed scope for ambiguous requirement",
+  "deferred": []
+}

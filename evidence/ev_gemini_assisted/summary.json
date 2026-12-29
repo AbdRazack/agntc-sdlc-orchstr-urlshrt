@@ -1,0 +1,46 @@
+{
+  "run_id": "ev_gemini_assisted",
+  "scenario": "greenfield",
+  "requirement": "Build a URL shortener from scratch with core create/resolve APIs, click analytics, expiration, idempotency, rate limiting, health checks, and tests.",
+  "status": "COMPLETED",
+  "graph_version": 1,
+  "created_at": "2026-12-29T12:08:14.289+00:00",
+  "updated_at": "2026-12-29T12:08:31.267+00:00",
+  "metrics": {
+    "runs_total": 1,
+    "runs_terminal": 1,
+    "success_rate": 1.0,
+    "retry_count": 1,
+    "retry_rate": 0.1,
+    "rollback_count": 0,
+    "rollback_rate": 0.0,
+    "fallback_count": 0,
+    "replan_count": 0,
+    "policy_denial_count": 0,
+    "approval_count": 1,
+    "safe_stop_count": 0,
+    "mttr_seconds_p50": 3.695,
+    "mttr_seconds_p95": 3.695,
+    "mttr_samples": 1,
+    "e2e_latency_seconds_p50": 16.967,
+    "e2e_latency_seconds_p95": 16.967,
+    "approval_wait_seconds_p50": 0.063,
+    "stage_latency_seconds_p50": {
+      "analytics": 1.232,
+      "architecture": 1.507,
+      "core_api": 4.04,
+      "documentation": 1.968,
+      "integration_barrier": 1.29,
+      "integration_tests": 1.826,
+      "release_readiness": 1.542,
+      "reliability": 1.613,
+      "requirement_analysis": 1.956
+    },
+    "measurement_source": "append-only event ledger"
+  },
+  "metadata": {
+    "llm_mode": "assist",
+    "provider": "llm-assist:gemini-flash-lite-latest",
+    "seed": null
+  }
+}

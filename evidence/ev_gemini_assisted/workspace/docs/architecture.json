@@ -1,0 +1,36 @@
+{
+  "summary": "Modular FastAPI + SQLite (WAL) service with additive versioned migrations",
+  "components": [
+    {
+      "name": "app.py",
+      "responsibility": "HTTP routing, transactions, error mapping"
+    },
+    {
+      "name": "db.py",
+      "responsibility": "Connection management and migration runner"
+    },
+    {
+      "name": "schemas.py",
+      "responsibility": "Strict request/response validation"
+    },
+    {
+      "name": "analytics.py",
+      "responsibility": "Click capture and aggregation"
+    },
+    {
+      "name": "reliability.py",
+      "responsibility": "Slug generation, idempotency, rate limiting"
+    }
+  ],
+  "data_flow": "POST /links -> validate -> transactional insert -> 201; GET /{slug} -> BEGIN IMMEDIATE -> check expiry -> atomic clicks+1 + click_event -> 302",
+  "risks": [
+    "In-memory rate limiter is single-process; replace with shared store for multi-instance scale",
+    "SQLite write throughput limits horizontal scaling; partition or move to Postgres at high volume",
+    "Additive migrations only; destructive DDL blocked by policy"
+  ],
+  "key_decisions": [
+    "BEGIN IMMEDIATE transactions to eliminate TOCTOU alias races",
+    "RedirectResponse 302 with Cache-Control: no-store for accurate click capture",
+    "Idempotency-Key replay to protect clients on retries"
+  ]
+}

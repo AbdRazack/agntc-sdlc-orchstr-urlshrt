@@ -1,0 +1,36 @@
+[
+  {
+    "id": "pol_9140e06ba4aa",
+    "node_id": "clarification",
+    "rule_id": "require_approval_for_assumptions",
+    "effect": "require_approval",
+    "reason": "Scope must be confirmed before implementation",
+    "evidence": {
+      "rule_id": "require_approval_for_assumptions",
+      "stage": "pre_execute",
+      "capability": "clarification_resolution",
+      "role": "clarification_agent",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "decision_id": "dec_e4d8b7243b92",
+    "ts": "2026-12-29T12:08:08.409+00:00"
+  },
+  {
+    "id": "pol_fc043f4c9f70",
+    "node_id": "release_readiness",
+    "rule_id": "require_approval_for_release",
+    "effect": "require_approval",
+    "reason": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "decision_id": "dec_08be3c76ad9d",
+    "ts": "2026-12-29T12:08:13.699+00:00"
+  }
+]

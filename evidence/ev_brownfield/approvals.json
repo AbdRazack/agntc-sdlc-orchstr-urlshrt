@@ -1,0 +1,44 @@
+[
+  {
+    "id": "apr_b5ae46eebada",
+    "run_id": "ev_brownfield",
+    "node_id": "schema_migration",
+    "decision_id": "dec_566ab488bca2",
+    "title": "Pre-execution gate: Prepare additive schema migration",
+    "rationale": "Database schema change is a high-impact action",
+    "evidence": {
+      "rule_id": "require_approval_for_migration",
+      "stage": "pre_execute",
+      "capability": "schema_migration",
+      "role": "implementer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "status": "APPROVED",
+    "reviewer": "db_reviewer",
+    "note": "Reviewed impact map; approved additive migration path",
+    "created_at": "2026-12-29T12:08:00.032+00:00",
+    "resolved_at": "2026-12-29T12:08:00.092+00:00"
+  },
+  {
+    "id": "apr_376cba5d38e7",
+    "run_id": "ev_brownfield",
+    "node_id": "release_readiness",
+    "decision_id": "dec_37b49b1c47dd",
+    "title": "Pre-execution gate: Release readiness review & human sign-off",
+    "rationale": "Human owns final release sign-off",
+    "evidence": {
+      "rule_id": "require_approval_for_release",
+      "stage": "pre_execute",
+      "capability": "release_readiness",
+      "role": "release_reviewer",
+      "matched_files": [],
+      "structural_delta": 0
+    },
+    "status": "APPROVED",
+    "reviewer": "release_manager",
+    "note": "Verified v1 regressions and policy-denial recovery; release approved",
+    "created_at": "2026-12-29T12:08:07.383+00:00",
+    "resolved_at": "2026-12-29T12:08:07.440+00:00"
+  }
+]

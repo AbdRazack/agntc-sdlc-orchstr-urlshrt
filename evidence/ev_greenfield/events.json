@@ -1,0 +1,1058 @@
+[
+  {
+    "seq": 1,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.403+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_created",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "scenario": "greenfield",
+      "requirement": "Build a URL shortener from scratch with core create/resolve APIs, click analytics, expiration, idempotency, rate limiting, health checks, and tests.",
+      "provider": "deterministic-capability-composer",
+      "llm_mode": "off"
+    }
+  },
+  {
+    "seq": 2,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.438+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "graph_compiled",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "nodes": 9,
+      "edges": 10
+    }
+  },
+  {
+    "seq": 3,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.516+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {}
+  },
+  {
+    "seq": 4,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.544+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_98e3d565fdae",
+    "payload": {
+      "role": "requirement_analyst",
+      "capability": "requirement_normalization"
+    }
+  },
+  {
+    "seq": 5,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.577+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_98e3d565fdae",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "requirement_analyst",
+      "capability": "requirement_normalization"
+    }
+  },
+  {
+    "seq": 6,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.636+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_98e3d565fdae",
+    "payload": {
+      "stage": "exit",
+      "gate": "spec_json_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 1
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.649+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_98e3d565fdae",
+    "payload": {
+      "key": "requirement_normalized",
+      "value": "intent, functional, NFR, acceptance criteria",
+      "id": "dec_f533ea2ff94d"
+    }
+  },
+  {
+    "seq": 8,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.664+00:00",
+    "node_id": "requirement_analysis",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_98e3d565fdae",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "docs/requirement_spec.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 9,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.692+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "role": "architect",
+      "capability": "architecture_design"
+    }
+  },
+  {
+    "seq": 10,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.724+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "architect",
+      "capability": "architecture_design"
+    }
+  },
+  {
+    "seq": 11,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.794+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "stage": "exit",
+      "gate": "adr_present",
+      "rule": "require_artifact",
+      "kind": "exit",
+      "passed": true,
+      "reason": "artifact present: docs/architecture.json",
+      "evidence": {
+        "path": "docs/architecture.json"
+      }
+    }
+  },
+  {
+    "seq": 12,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.806+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "stage": "exit",
+      "gate": "docs_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 3
+      }
+    }
+  },
+  {
+    "seq": 13,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.819+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "key": "architecture_selected",
+      "value": "FastAPI + SQLite WAL, additive migrations",
+      "id": "dec_f868d2edba57"
+    }
+  },
+  {
+    "seq": 14,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.832+00:00",
+    "node_id": "architecture",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b6ab7dc3ddaf",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "docs/ADR.md",
+        "docs/architecture.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 15,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.873+00:00",
+    "node_id": "analytics",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_087dc89c71ab",
+    "payload": {
+      "role": "implementer",
+      "capability": "analytics"
+    }
+  },
+  {
+    "seq": 16,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.907+00:00",
+    "node_id": "analytics",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_087dc89c71ab",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "analytics"
+    }
+  },
+  {
+    "seq": 17,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:53.940+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "role": "implementer",
+      "capability": "core_api"
+    }
+  },
+  {
+    "seq": 18,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.024+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "checkpoint_created",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "checkpoint_id": "chk_96ac47405208",
+      "label": "before Implement core API & persistence"
+    }
+  },
+  {
+    "seq": 19,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.038+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "core_api"
+    }
+  },
+  {
+    "seq": 20,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.073+00:00",
+    "node_id": "reliability",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_fe2191263123",
+    "payload": {
+      "role": "implementer",
+      "capability": "reliability"
+    }
+  },
+  {
+    "seq": 21,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.110+00:00",
+    "node_id": "reliability",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_fe2191263123",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "implementer",
+      "capability": "reliability"
+    }
+  },
+  {
+    "seq": 22,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.163+00:00",
+    "node_id": "analytics",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_087dc89c71ab",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 4
+      }
+    }
+  },
+  {
+    "seq": 23,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.175+00:00",
+    "node_id": "analytics",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_087dc89c71ab",
+    "payload": {
+      "key": "implemented_analytics",
+      "value": "1 file(s) composed",
+      "id": "dec_29a10f13f8cb"
+    }
+  },
+  {
+    "seq": 24,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.189+00:00",
+    "node_id": "analytics",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_087dc89c71ab",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/analytics.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 25,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.354+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "stage": "exit",
+      "gate": "api_present",
+      "rule": "require_artifact",
+      "kind": "exit",
+      "passed": true,
+      "reason": "artifact present: urlshortener/app.py",
+      "evidence": {
+        "path": "urlshortener/app.py"
+      }
+    }
+  },
+  {
+    "seq": 26,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.370+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 11
+      }
+    }
+  },
+  {
+    "seq": 27,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.383+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "key": "implemented_core_api",
+      "value": "8 file(s) composed",
+      "id": "dec_bb3a89fd039d"
+    }
+  },
+  {
+    "seq": 28,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.396+00:00",
+    "node_id": "core_api",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_b854d60764b7",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/__init__.py",
+        "urlshortener/analytics.py",
+        "urlshortener/app.py",
+        "urlshortener/db.py",
+        "urlshortener/migrations/001_init.sql",
+        "urlshortener/reliability.py",
+        "urlshortener/requirements.txt",
+        "urlshortener/schemas.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 29,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.431+00:00",
+    "node_id": "reliability",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_fe2191263123",
+    "payload": {
+      "stage": "exit",
+      "gate": "syntax_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 11
+      }
+    }
+  },
+  {
+    "seq": 30,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.443+00:00",
+    "node_id": "reliability",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_fe2191263123",
+    "payload": {
+      "key": "implemented_reliability",
+      "value": "1 file(s) composed",
+      "id": "dec_d7b66fb7b55e"
+    }
+  },
+  {
+    "seq": 31,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.454+00:00",
+    "node_id": "reliability",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_fe2191263123",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "urlshortener/reliability.py"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 32,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.492+00:00",
+    "node_id": "integration_barrier",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_46c43c6c3545",
+    "payload": {
+      "role": "barrier",
+      "capability": "sync"
+    }
+  },
+  {
+    "seq": 33,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.526+00:00",
+    "node_id": "integration_barrier",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_46c43c6c3545",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "barrier",
+      "capability": "sync"
+    }
+  },
+  {
+    "seq": 34,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.564+00:00",
+    "node_id": "integration_barrier",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_46c43c6c3545",
+    "payload": {
+      "key": "barrier_synced",
+      "value": "integration_barrier",
+      "id": "dec_dde06c0c9159"
+    }
+  },
+  {
+    "seq": 35,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.575+00:00",
+    "node_id": "integration_barrier",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_46c43c6c3545",
+    "payload": {
+      "attempt": 1,
+      "files": [],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 36,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.602+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "role": "test_engineer",
+      "capability": "unit_integration_tests"
+    }
+  },
+  {
+    "seq": 37,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.635+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "test_engineer",
+      "capability": "unit_integration_tests"
+    }
+  },
+  {
+    "seq": 38,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.670+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_failed",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "attempt": 1,
+      "error": "RuntimeError: fault[f_flaky_integration_test]: Injected transient test runner failure (attempt 1)"
+    }
+  },
+  {
+    "seq": 39,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.682+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_retrying",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "attempt": 2,
+      "prior_error": "RuntimeError: fault[f_flaky_integration_test]: Injected transient test runner failure (attempt 1)",
+      "backoff_seconds": 0.05
+    }
+  },
+  {
+    "seq": 40,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:54.756+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "attempt": 2,
+      "provider": "deterministic-capability-composer",
+      "role": "test_engineer",
+      "capability": "unit_integration_tests"
+    }
+  },
+  {
+    "seq": 41,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:57.055+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "stage": "exit",
+      "gate": "tests_green",
+      "rule": "tests_green",
+      "kind": "exit",
+      "passed": true,
+      "reason": "pytest exit_code=0 passed=True failed=0",
+      "evidence": {
+        "passed": true,
+        "passed_count": 9,
+        "failed": 0,
+        "exit_code": 0,
+        "output": ".........                                                                [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n9 passed, 1 warning in 1.27s\n\n"
+      }
+    }
+  },
+  {
+    "seq": 42,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:57.068+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "key": "tests_executed",
+      "value": "exit=0",
+      "id": "dec_5a5c97afe780"
+    }
+  },
+  {
+    "seq": 43,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:57.081+00:00",
+    "node_id": "integration_tests",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_bbc1b039f7f9",
+    "payload": {
+      "attempt": 2,
+      "files": [
+        "tests/test_contract.py",
+        "tests/test_service.py"
+      ],
+      "test_report": {
+        "passed": true,
+        "passed_count": 9,
+        "failed": 0,
+        "exit_code": 0,
+        "output": ".........                                                                [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\abdhu\\Documents\\Default Project\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n9 passed, 1 warning in 1.27s\n\n"
+      },
+      "llm": null
+    }
+  },
+  {
+    "seq": 44,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:57.108+00:00",
+    "node_id": "documentation",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e35e95ef1b43",
+    "payload": {
+      "role": "docs_writer",
+      "capability": "documentation"
+    }
+  },
+  {
+    "seq": 45,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:57.144+00:00",
+    "node_id": "documentation",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e35e95ef1b43",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "docs_writer",
+      "capability": "documentation"
+    }
+  },
+  {
+    "seq": 46,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.183+00:00",
+    "node_id": "documentation",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e35e95ef1b43",
+    "payload": {
+      "stage": "exit",
+      "gate": "docs_valid",
+      "rule": "schema_valid",
+      "kind": "exit",
+      "passed": true,
+      "reason": "all generated syntax valid",
+      "evidence": {
+        "errors": [],
+        "checked": 17
+      }
+    }
+  },
+  {
+    "seq": 47,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.198+00:00",
+    "node_id": "documentation",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e35e95ef1b43",
+    "payload": {
+      "key": "documentation_generated",
+      "value": "README, RUNBOOK, DECISIONS, OpenAPI",
+      "id": "dec_078c0ac27e43"
+    }
+  },
+  {
+    "seq": 48,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.212+00:00",
+    "node_id": "documentation",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_e35e95ef1b43",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "README.md",
+        "docs/DECISIONS.md",
+        "docs/RUNBOOK.md",
+        "docs/openapi.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 49,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.239+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "node_ready",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "role": "release_reviewer",
+      "capability": "release_readiness"
+    }
+  },
+  {
+    "seq": 50,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.289+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "policy_evaluated",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "rule_id": "require_approval_for_release",
+      "effect": "require_approval",
+      "reason": "Human owns final release sign-off",
+      "evidence": {
+        "rule_id": "require_approval_for_release",
+        "stage": "pre_execute",
+        "capability": "release_readiness",
+        "role": "release_reviewer",
+        "matched_files": [],
+        "structural_delta": 0
+      }
+    }
+  },
+  {
+    "seq": 51,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.322+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_requested",
+    "actor": "policy_engine",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "approval_id": "apr_900788596bbd",
+      "rule_id": "require_approval_for_release",
+      "rationale": "Human owns final release sign-off"
+    }
+  },
+  {
+    "seq": 52,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.385+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_resolved",
+    "actor": "release_manager",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "approval_id": "apr_900788596bbd",
+      "decision": "APPROVED",
+      "note": "Verified green integration suite and documentation; release approved",
+      "rationale": "Human owns final release sign-off"
+    }
+  },
+  {
+    "seq": 53,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.397+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_resolved_by_script",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "approval_id": "apr_900788596bbd",
+      "key": "release_readiness"
+    }
+  },
+  {
+    "seq": 54,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.524+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "approval_granted",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "approved": true
+    }
+  },
+  {
+    "seq": 55,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.544+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "node_started",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "attempt": 1,
+      "provider": "deterministic-capability-composer",
+      "role": "release_reviewer",
+      "capability": "release_readiness"
+    }
+  },
+  {
+    "seq": 56,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.604+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "gate_evaluated",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "stage": "exit",
+      "gate": "manifest_present",
+      "rule": "require_artifact",
+      "kind": "exit",
+      "passed": true,
+      "reason": "artifact present: release/manifest.json",
+      "evidence": {
+        "path": "release/manifest.json"
+      }
+    }
+  },
+  {
+    "seq": 57,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.615+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "decision_recorded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "key": "release_package_prepared",
+      "value": "manifest generated",
+      "id": "dec_0f72e89867ec"
+    }
+  },
+  {
+    "seq": 58,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.627+00:00",
+    "node_id": "release_readiness",
+    "graph_version": 1,
+    "event_type": "node_succeeded",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": "dec_3450416f48e8",
+    "payload": {
+      "attempt": 1,
+      "files": [
+        "release/manifest.json"
+      ],
+      "test_report": null,
+      "llm": null
+    }
+  },
+  {
+    "seq": 59,
+    "run_id": "ev_greenfield",
+    "ts": "2026-12-29T12:07:58.657+00:00",
+    "node_id": null,
+    "graph_version": 1,
+    "event_type": "run_completed",
+    "actor": "orchestrator",
+    "parent_event_id": null,
+    "decision_id": null,
+    "payload": {
+      "nodes": 9
+    }
+  }
+]

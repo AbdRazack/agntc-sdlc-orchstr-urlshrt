@@ -1,0 +1,48 @@
+{
+  "run_id": "ev_ambiguous",
+  "scenario": "ambiguous",
+  "requirement": "Make our short links smarter and safer.",
+  "status": "COMPLETED",
+  "graph_version": 3,
+  "created_at": "2026-12-29T12:08:07.930+00:00",
+  "updated_at": "2026-12-29T12:08:14.047+00:00",
+  "metrics": {
+    "runs_total": 1,
+    "runs_terminal": 1,
+    "success_rate": 1.0,
+    "retry_count": 0,
+    "retry_rate": 0.0,
+    "rollback_count": 0,
+    "rollback_rate": 0.0,
+    "fallback_count": 0,
+    "replan_count": 2,
+    "policy_denial_count": 0,
+    "approval_count": 2,
+    "safe_stop_count": 0,
+    "mttr_seconds_p50": null,
+    "mttr_seconds_p95": null,
+    "mttr_samples": 0,
+    "e2e_latency_seconds_p50": 6.106,
+    "e2e_latency_seconds_p95": 6.106,
+    "approval_wait_seconds_p50": 0.061,
+    "stage_latency_seconds_p50": {
+      "architecture": 0.08,
+      "clarification": 0.068,
+      "documentation": 1.085,
+      "impl_alias_addon": 0.445,
+      "impl_analytics_addon": 0.427,
+      "impl_core": 0.474,
+      "impl_expiry_addon": 0.637,
+      "impl_ratelimit_addon": 0.351,
+      "integration_tests": 2.263,
+      "release_readiness": 0.074,
+      "requirement_analysis": 0.091
+    },
+    "measurement_source": "append-only event ledger"
+  },
+  "metadata": {
+    "llm_mode": "off",
+    "provider": "deterministic-capability-composer",
+    "seed": null
+  }
+}

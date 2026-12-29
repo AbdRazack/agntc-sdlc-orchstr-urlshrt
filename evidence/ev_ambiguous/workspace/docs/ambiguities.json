@@ -1,0 +1,28 @@
+[
+  {
+    "id": "A1",
+    "question": "Which safer/smarter capabilities are in scope?",
+    "options": [
+      "analytics",
+      "expiry",
+      "rate_limit",
+      "custom_alias"
+    ]
+  },
+  {
+    "id": "A2",
+    "question": "Should link expiration be enforced?",
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "id": "A3",
+    "question": "Should custom aliases be allowed?",
+    "options": [
+      "yes",
+      "no"
+    ]
+  }
+]
