@@ -181,6 +181,10 @@ including known limitations (single-process in-memory rate limiter, SQLite write
 scaling, LLM proposal scope, deterministic capability registry), trade-offs, and
 reliability metric definitions.
 
+Known hardening gaps — API authorization, artifact path isolation, and recovery
+of in-flight executions after restart — and their concrete remediation steps are
+documented in [docs/REMEDIATION_PLAN.md](docs/REMEDIATION_PLAN.md).
+
 ## Security
 
 Secrets are never committed: `.env` is gitignored, `.env.example` is shipped,
