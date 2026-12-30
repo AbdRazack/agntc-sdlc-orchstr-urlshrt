@@ -118,8 +118,9 @@ Key controls demonstrated:
 .venv\Scripts\python.exe -m orchestrator.cli serve
 ```
 
-Open `http://127.0.0.1:8000`, select a scenario, leave **auto-approve**
-unchecked, click **Run scenario**, then resolve pending cards in the
-**Approvals** tab. For the ambiguous scenario, tick the desired assumptions
-before clicking Approve — they drive the dynamic replan. The **Safe-stop run**
-button writes the kill-switch file for the active run.
+Open `http://127.0.0.1:8000`, select a scenario, click **Run scenario**, then
+resolve pending cards in the **Approvals** tab (the CLI/API also prints the
+exact approve command; the API refuses pre-approval fields unless the server
+sets `ORCHESTRATOR_ALLOW_UNATTENDED=1`). For the ambiguous scenario, tick the
+desired assumptions before clicking Approve — they drive the dynamic replan.
+The **Safe-stop run** button writes the kill-switch file for the active run.

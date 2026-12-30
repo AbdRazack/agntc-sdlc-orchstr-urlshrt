@@ -72,6 +72,19 @@ without rollback. The two are intentionally counted separately.
 
 ## Known limitations
 
+- **Predefined scenarios only:** the orchestrator runs three built-in scenarios;
+  it does not yet accept a free-text requirement.
+- **Default-mode reasoning is rule based:** ambiguity detection and brownfield
+  findings are deterministic/predefined; the optional LLM writes notes and docs,
+  not application code or database changes.
+- **No API authentication:** the control plane has no auth (API pre-approval is
+  refused unless `ORCHESTRATOR_ALLOW_UNATTENDED=1`, and `run_id` is pattern-
+  validated as a stopgap); run on localhost only. See
+  [REMEDIATION_PLAN.md](REMEDIATION_PLAN.md).
+- **Demo metrics, not production SLOs:** metrics come from single demo runs with
+  injected faults, not production use.
+- **Generated service URL validation gap:** the generated shortener validates
+  `http/https` but does not block localhost or private IP destinations.
 - **In-memory rate limiting** in the generated service is single-process; a
   multi-instance deployment needs a shared store (Redis) and atomic counters.
 - **SQLite storage** is appropriate for a single-node prototype; horizontal
@@ -127,5 +140,7 @@ and triggers a replan; a destructive migration is caught by policy and recovered
 through checkpoint rollback plus an additive fallback; an ambiguous request is
 refused for silent scope assumptions and resolved only after human sign-off;
 and every decision, artifact hash, gate verdict, and approval is reconstructable
-from one ledger. The remaining gaps are scaling and durable task resumption,
-not governance or observability.
+from one ledger. The remaining gaps are scaling, durable task resumption, API
+authorization, and full artifact-path hardening (see
+[REMEDIATION_PLAN.md](REMEDIATION_PLAN.md)), not the core governance or
+observability model.

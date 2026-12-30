@@ -2,7 +2,9 @@
 
 **Repository:** `agntc-sdlc-orchstr-urlshrt`
 **Referenced from:** `README.md` → `## Limitations and trade-offs`
-**Status:** Design/context document for future enhancement — remediation not yet implemented.
+**Status:** Design/context document for future enhancement — full remediation not yet implemented.
+
+**Partial stopgaps already in code (2026-12-30):** the API now validates `run_id` against `^[A-Za-z0-9_-]{1,64}$` and refuses `auto_approve`/`reviewer_script` unless `ORCHESTRATOR_ALLOW_UNATTENDED=1` (`src/orchestrator/api.py`), and the engine prints the exact approve command while waiting (`src/orchestrator/engine.py`). The full measures below (token auth, `safe_join` containment + SHA-on-read + node-scoped writes, and restart/reconcile/resume) remain to do.
 
 ## Guiding decisions (confirmed)
 - **Auth model:** single shared bearer token via `ORCHESTRATOR_API_TOKEN`, **opt-in** (enforced only when set) so current tests, evidence scripts, and local UI continue working unchanged. Also document the heavier multi-user alternative (per-user accounts/sessions, run ownership, RBAC) as a future step.
