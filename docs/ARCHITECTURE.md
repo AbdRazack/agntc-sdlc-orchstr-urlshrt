@@ -161,4 +161,7 @@ and policy decisions. Metrics are **derived exclusively from ledger events**:
   *Dependency Graph*, *Approvals*, *Audit Ledger*, *Artifacts*, and
   *Reliability Metrics*. The *Approvals* tab tracks an `approvalSignature` to
   avoid redundant DOM re-renders while polling and preserves reviewer/note/assumption
-  drafts and input focus (`approvalDrafts`) across updates.
+  drafts and input focus (`approvalDrafts`) across updates. The **Safe-stop run**
+  button is enabled only while a run is active or waiting (including
+  `AWAITING_APPROVAL`, where `_wait_approval` also checks the kill switch) and
+  disables itself once clicked.

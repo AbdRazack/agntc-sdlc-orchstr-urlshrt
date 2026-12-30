@@ -33,7 +33,7 @@ When the prototype needs multi-tenant operation: add accounts/sessions (password
 
 ### Current state
 - `src/orchestrator/api.py:125-132` (`get_artifact`) builds `root / "artifacts" / "runs" / run_id / "workspace" / path` directly from the URL path and ledger record with no canonicalization or containment check.
-- `src/orchestrator/api.py:79` accepts caller-supplied `run_id` in `StartRunRequest`, and `api.py:164` (`stop_run`) uses `root / "artifacts" / "runs" / run_id / "STOP"` — `..` segments can escape the run directory.
+- `src/orchestrator/api.py:79` accepts caller-supplied `run_id` in `StartRunRequest` (now validated against `^[A-Za-z0-9_-]{1,64}$` as a stopgap), and `api.py:164` (`stop_run`) uses `root / "artifacts" / "runs" / run_id / "STOP"` — `safe_join` containment is not yet applied across all path joins.
 - `src/orchestrator/state.py:344-377` (`save_artifact`) only replaces `\` with `/`; it does not reject `..`, absolute paths, or symlinks.
 - `src/orchestrator/engine.py:80-87` derives `_workspace`, `_checkpoints_dir`, and `_kill_switch` from `run_id` without validation; `copy_workspace` (checkpoint restore) has no symlink guard.
 
@@ -65,7 +65,7 @@ When the prototype needs multi-tenant operation: add accounts/sessions (password
 
 ## README.md change (requested pointer)
 
-Add to `README.md` under `## Limitations and trade-offs` (currently lines 177–182):
+Add to `README.md` under `## Limitations and trade-offs` (lines 179–197):
 
 ```markdown
 Known hardening gaps — API authorization, artifact path isolation, and

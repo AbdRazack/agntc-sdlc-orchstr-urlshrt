@@ -158,7 +158,7 @@ HTTP endpoints: `GET /api/health`, `/api/scenarios`, `/api/runs`,
 
 ## Testing approach
 
-`pytest` (16 tests in `tests/test_orchestrator.py`) covers:
+`pytest` (18 tests in `tests/test_orchestrator.py`) covers:
 
 - graph validation (cycles, unknown gates, unknown dependencies, apply_patch)
 - gate registry and evaluation, policy deny/approval/secret-detection rules

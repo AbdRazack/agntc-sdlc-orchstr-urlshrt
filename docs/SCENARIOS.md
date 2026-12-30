@@ -123,4 +123,6 @@ resolve pending cards in the **Approvals** tab (the CLI/API also prints the
 exact approve command; the API refuses pre-approval fields unless the server
 sets `ORCHESTRATOR_ALLOW_UNATTENDED=1`). For the ambiguous scenario, tick the
 desired assumptions before clicking Approve — they drive the dynamic replan.
-The **Safe-stop run** button writes the kill-switch file for the active run.
+The **Safe-stop run** button is enabled only while the selected run is running
+or waiting (including `AWAITING_APPROVAL`), writes the kill-switch file for the
+active run, and disables itself on click.
