@@ -30,3 +30,4 @@ evidence/*.db-shm
 .DS_Store
 Thumbs.db
 ORIGIN_ASK.md
+ALIGN_CHECK.md

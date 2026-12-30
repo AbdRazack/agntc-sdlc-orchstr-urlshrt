@@ -38,11 +38,13 @@ uv sync --python 3.13
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-Scenarios pause at human approval checkpoints. For unattended reproduction pass
-`--auto-approve`, or supply `--reviewer-script path/to/script.json` to simulate
-named reviewers with explicit decisions (used by `scripts/generate_evidence.py`).
-With the Web UI, leave **auto-approve** unchecked and approve each checkpoint in
-the **Approvals** tab to exercise real human-in-the-loop control.
+Scenarios pause at human approval checkpoints. The terminal prints the command
+to run in a second terminal to approve or reject. The API refuses `auto_approve`
+and `reviewer_script` unless the server sets `ORCHESTRATOR_ALLOW_UNATTENDED=1`.
+For unattended reproduction pass `--auto-approve`, or supply
+`--reviewer-script path/to/script.json` to simulate named reviewers with explicit
+decisions (used by `scripts/generate_evidence.py`). With the Web UI, approve each
+checkpoint in the **Approvals** tab to exercise real human-in-the-loop control.
 
 Optional LLM assist (Gemini via OpenAI-compatible API — key never committed):
 
@@ -175,6 +177,13 @@ nodes in an isolated subprocess with `PYTHONPATH` pointed at the run workspace.
 ---
 
 ## Limitations and trade-offs
+
+- It runs three predefined scenarios; it does not yet accept a free-text requirement.
+- In the default mode, ambiguity detection and brownfield findings are rule based
+  or predefined. The optional LLM writes notes and docs, not application code.
+- The API has no authentication: run it on localhost only.
+- Metrics come from single demo runs with injected faults, not from production use.
+- The generated shortener does not block links to localhost or private IP addresses.
 
 See [docs/OPERATIONS.md](docs/OPERATIONS.md) for the full engineering summary,
 including known limitations (single-process in-memory rate limiter, SQLite write

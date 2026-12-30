@@ -522,6 +522,7 @@ class Orchestrator:
     async def _wait_approval(self, rid: str, spec: NodeSpec, version: int, decision_id: str) -> bool:
         self.ledger.set_run_status(rid, RunStatus.AWAITING_APPROVAL, paused_reason=f"approval for {spec.id}")
         started = time.monotonic()
+        announced: set[str] = set()
         while True:
             self.safe_stop_check()
             pending = [a for a in self.ledger.pending_approvals(rid) if a.node_id == spec.id]
@@ -534,6 +535,13 @@ class Orchestrator:
                 return approved
             for req in pending:
                 self._auto_resolve_if_configured(req)
+            for req in self.ledger.pending_approvals(rid):
+                if req.node_id == spec.id and req.id not in announced:
+                    announced.add(req.id)
+                    print(f"\nWAITING FOR APPROVAL: {req.title}\n"
+                          "In a second terminal, from the project folder, run:\n"
+                          f"  python -m orchestrator.cli approve {req.id} --reviewer YOUR_NAME\n"
+                          "(add --decision reject to refuse)", flush=True)
             if time.monotonic() - started > self.approval_timeout:
                 self.ledger.set_run_status(rid, RunStatus.RUNNING)
                 raise SafeStopError(f"approval timeout at {spec.id}")

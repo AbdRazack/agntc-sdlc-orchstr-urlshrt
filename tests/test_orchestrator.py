@@ -438,7 +438,8 @@ def test_llm_author_mode_enforces_docs_allowlist():
 
 
 # --------------------------------------------------------------------------- API
-def test_api_control_plane(tmp_path: Path):
+def test_api_control_plane(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("ORCHESTRATOR_ALLOW_UNATTENDED", "1")
     from orchestrator.api import create_app
 
     db = _ledger(tmp_path)
@@ -449,7 +450,8 @@ def test_api_control_plane(tmp_path: Path):
         rid = "api_test_" + os.urandom(3).hex()
         r = client.post(
             "/api/runs",
-            json={"scenario": "greenfield", "run_id": rid, "auto_approve": True},
+            json={"scenario": "greenfield", "run_id": rid, "auto_approve": True,
+                  "reviewer_script": {"release_readiness": {"decision": "approve", "reviewer": "api_tester"}}},
         )
         assert r.status_code == 202
         for _ in range(300):
@@ -469,6 +471,21 @@ def test_api_control_plane(tmp_path: Path):
         assert "[data-theme=\"light\"]" in client.get("/static/styles.css").text
         assert "sdlc_ui_theme" in client.get("/static/app.js").text
         assert client.post(f"/api/runs/{rid}/stop").json()["safe_stop"] == "requested"
+
+
+def test_api_refuses_pre_approval_and_unsafe_run_id(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from orchestrator.api import create_app
+
+    monkeypatch.delenv("ORCHESTRATOR_ALLOW_UNATTENDED", raising=False)
+    monkeypatch.setenv("ORCHESTRATOR_DB", str(tmp_path / "ledger.db"))
+    client = TestClient(create_app())
+    for extra in ({"auto_approve": True}, {"reviewer_script": {"x": {}}}):
+        reply = client.post("/api/runs", json={"scenario": "greenfield", **extra})
+        assert reply.status_code == 403
+    bad = client.post("/api/runs", json={"scenario": "greenfield", "run_id": "../../x"})
+    assert bad.status_code == 422
 
 
 def test_generated_brownfield_workspace_tests_pass(tmp_path: Path):

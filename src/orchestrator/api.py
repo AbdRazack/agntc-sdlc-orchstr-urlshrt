@@ -27,7 +27,7 @@ class StartRunRequest(BaseModel):
     llm_mode: str = "off"
     auto_approve: bool = False
     reviewer_script: dict[str, dict[str, Any]] = Field(default_factory=dict)
-    run_id: str | None = None
+    run_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")
 
 
 class ApprovalDecisionRequest(BaseModel):
@@ -76,6 +76,9 @@ def create_app(
             raise HTTPException(404, f"unknown scenario: {body.scenario}")
         if body.llm_mode not in ("off", "assist", "author"):
             raise HTTPException(400, "llm_mode must be off, assist, or author")
+        unattended = os.environ.get("ORCHESTRATOR_ALLOW_UNATTENDED") == "1"
+        if (body.auto_approve or body.reviewer_script) and not unattended:
+            raise HTTPException(403, "API callers cannot pre-approve gates")
         run_id = body.run_id or f"run_{os.urandom(6).hex()}"
         eng = orchestrator(body.llm_mode)
         task = asyncio.create_task(

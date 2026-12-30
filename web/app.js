@@ -432,7 +432,7 @@ $("launchBtn").onclick = async () => {
       body: JSON.stringify({
         scenario: $("scenario").value,
         llm_mode: $("llmMode").value,
-        auto_approve: $("autoApprove").checked,
+        auto_approve: false,
       }),
     });
     state.runId = res.run_id;
